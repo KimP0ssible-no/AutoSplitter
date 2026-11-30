@@ -3,27 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AutoSplitter has moved to GitHub</title>
-<meta http-equiv="refresh" content="5; url=https://github.com/KimP0ssible-no/AutoSplitter">
-<link rel="canonical" href="https://github.com/KimP0ssible-no/AutoSplitter">
+<title>AutoSplitter: OCR auto-splitter for The Division 2 and LiveSplit</title>
+<meta name="description" content="Free Windows auto-splitter for speedruns: reads on-screen game text with OCR and splits your timer by itself. Built for The Division 2, works with LiveSplit.">
+<link rel="canonical" href="https://autosplitter.attr.ee/">
+<meta name="theme-color" content="#1b1e22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AutoSplitter">
+<meta property="og:title" content="AutoSplitter: free OCR auto-splitter for speedruns">
+<meta property="og:description" content="Reads the game's on-screen text and splits your speedrun timer by itself. Built for The Division 2, works with LiveSplit.">
+<meta property="og:url" content="https://autosplitter.attr.ee/">
+<meta property="og:image" content="https://autosplitter.attr.ee/images/main.png">
+<meta property="og:image:alt" content="The AutoSplitter window with the splits of a Division 2 incursion run">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="https://autosplitter.attr.ee/images/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AutoSplitter",
+      "description": "Free Windows auto-splitter for speedruns. It reads the game's on-screen text with OCR and starts and splits the timer by itself, on its own or with LiveSplit.",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Speedrun timer",
+      "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+      "url": "https://autosplitter.attr.ee/",
+      "downloadUrl": "https://github.com/KimP0ssible-no/AutoSplitter/releases/latest",
+      "installUrl": "https://github.com/KimP0ssible-no/AutoSplitter/releases/latest",
+      "softwareHelp": "https://github.com/KimP0ssible-no/AutoSplitter/blob/main/docs/guide.md",
+      "releaseNotes": "https://github.com/KimP0ssible-no/AutoSplitter/blob/main/CHANGELOG.md",
+      "license": "https://github.com/KimP0ssible-no/AutoSplitter/blob/main/LICENSE",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "image": "https://autosplitter.attr.ee/images/main.png",
+      "screenshot": ["https://autosplitter.attr.ee/images/main.png", "https://autosplitter.attr.ee/images/overlay.png"],
+      "author": { "@type": "Person", "name": "KimP0ssible", "url": "https://github.com/KimP0ssible-no" },
+      "featureList": [
+        "Reads on-screen game text with OCR (PP-OCR models, English and Simplified Chinese)",
+        "Starts and splits the timer by itself, timed within 200 ms of the text appearing",
+        "Sends start, split, skip and reset to LiveSplit Server",
+        "Always-on-top overlay with splits, timer and personal best",
+        "XML profiles for any game, with a profile editor and live OCR preview",
+        "Personal best tracking with protection against glitched runs",
+        "Signed downloads and automatic updates"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does AutoSplitter work with LiveSplit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. AutoSplitter sends start, split, skip and reset commands to the LiveSplit Server component, and sets LiveSplit's game time to the times it measured. Without LiveSplit it uses its own timer." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which games does AutoSplitter support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Any game that shows text you can match, such as mission objectives. It was written for Tom Clancy's The Division 2 and comes with profiles for the Paradise Lost incursion and the Lincoln Memorial stronghold." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AutoSplitter free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. AutoSplitter is free and open source, under the Apache License 2.0. The program as built is distributed under GPL-3.0." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AutoSplitter touch the game?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. AutoSplitter only reads pixels from the screen, the same as a screen recorder. It does not read or change the game's memory or files." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: "Segoe UI", system-ui, sans-serif;
-         background: linear-gradient(180deg, #2c3137 0%, #15171a 100%); color: #e9edf2; }
-  main { max-width: 34em; padding: 2em; text-align: center; }
-  h1 { font-size: 1.8em; margin-bottom: 0.4em; }
-  p { color: #a7b1bc; line-height: 1.5; }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6; color: #e9edf2;
+         background: linear-gradient(180deg, #2c3137 0%, #1b1e22 60%, #15171a 100%) fixed; }
+  main { max-width: 60em; margin: 0 auto; padding: 2em 1.2em 3em; }
+  header { padding: 1.6em; border-radius: 12px; border: 1px solid #0008;
+           background: linear-gradient(90deg, #474e57 0%, #5b636d 16%, #444a52 34%, #58606a 55%, #40464e 76%, #535a63 100%); }
+  header img { width: 64px; height: 64px; float: right; }
+  h1 { margin: 0; font-size: 2.2em; }
+  .lead { margin: 0.3em 0 0; font-size: 1.2em; }
+  h2 { margin-top: 2em; font-size: 1.4em; color: #7cc4ff; }
+  p, li { color: #d3d9e0; }
   a { color: #7cc4ff; }
-  .button { display: inline-block; margin-top: 1em; padding: 0.7em 1.4em; border-radius: 8px; background: #7cc4ff;
-            color: #15171a; font-weight: 600; text-decoration: none; }
+  .buttons { margin-top: 1.2em; display: flex; flex-wrap: wrap; gap: 0.6em; }
+  .button { padding: 0.6em 1.2em; border-radius: 8px; background: #2d3138; border: 1px solid #0008; color: #e9edf2;
+            text-decoration: none; font-weight: 600; }
+  .button.primary { background: #7cc4ff; color: #15171a; }
+  figure { margin: 1.6em 0; }
+  figure img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid #0008; }
+  figcaption { color: #a7b1bc; font-size: 0.9em; }
+  .shots { display: grid; grid-template-columns: 3fr 2fr; gap: 1em; align-items: start; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 0.4em 0.6em; border-bottom: 1px solid #ffffff1a; vertical-align: top; }
+  dt { font-weight: 600; margin-top: 1em; }
+  dd { margin: 0.2em 0 0; color: #d3d9e0; }
+  footer { margin-top: 3em; color: #a7b1bc; font-size: 0.9em; }
+  @media (max-width: 40em) { .shots { grid-template-columns: 1fr; } header img { display: none; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>AutoSplitter has moved to GitHub</h1>
-  <p>Downloads, documentation, release notes and bug reports for AutoSplitter, the OCR auto-splitter for speedruns,
-     are now on GitHub. This page takes you there in a few seconds.</p>
-  <p>AutoSplitter 1.x updates itself to the newest version the next time it starts.</p>
-  <a class="button" href="https://github.com/KimP0ssible-no/AutoSplitter">Go to AutoSplitter on GitHub</a>
+  <header>
+    <img src="https://autosplitter.attr.ee/images/icon.png" alt="" width="64" height="64">
+    <h1>AutoSplitter</h1>
+    <p class="lead">The free OCR auto-splitter for speedruns on Windows. Built for The Division 2, works with LiveSplit.</p>
+    <div class="buttons">
+      <a class="button primary" href="https://github.com/KimP0ssible-no/AutoSplitter/releases/latest">Download for Windows</a>
+      <a class="button" href="https://github.com/KimP0ssible-no/AutoSplitter/blob/main/docs/guide.md">Guide</a>
+      <a class="button" href="https://github.com/KimP0ssible-no/AutoSplitter">Source on GitHub</a>
+    </div>
+  </header>
+
+  <p>AutoSplitter reads the text your game shows on screen, such as a mission objective, and starts or splits your speedrun timer when that text matches a keyword in your profile. You play, and the splits happen by themselves. AutoSplitter runs on its own with its built-in timer and overlay, or it sends every start and split to LiveSplit.</p>
+
+  <div class="shots">
+    <figure>
+      <img src="https://autosplitter.attr.ee/images/main.png" width="860" height="900" loading="lazy"
+           alt="The AutoSplitter window: the splits of a Division 2 Paradise Lost run with split times, totals, personal bests and deltas, the timer, the settings and the OCR output">
+      <figcaption>The main window during a Paradise Lost incursion run.</figcaption>
+    </figure>
+    <figure>
+      <img src="https://autosplitter.attr.ee/images/overlay.png" width="620" height="390" loading="lazy"
+           alt="The AutoSplitter overlay above the game: segment names, split times, deltas to the personal best and a large timer">
+      <figcaption>The overlay stays above the game, and you can move and resize it.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Features</h2>
+  <ul>
+    <li><strong>Reads the game's text.</strong> OCR with the PP-OCR models from PaddleOCR, on the CPU, in about 20 to 50 ms. English and Simplified Chinese.</li>
+    <li><strong>Splits by itself, on time.</strong> Each start and split takes the time of the first screen capture that showed the text, within 200 ms at 5 captures a second.</li>
+    <li><strong>LiveSplit integration.</strong> Start, split, skip and reset go to the LiveSplit Server component, with LiveSplit's game time set to the measured times.</li>
+    <li><strong>Overlay.</strong> Your splits, timer and personal best above the game, with an adjustable background.</li>
+    <li><strong>Profiles for any game.</strong> A profile holds the keywords for each segment. The Profile Editor shows the live OCR text, so you can copy it into keywords.</li>
+    <li><strong>Personal bests.</strong> AutoSplitter shows your delta to the PB for every split and offers to save a new PB, with protection against glitched runs.</li>
+    <li><strong>Tolerant matching.</strong> Fuzzy matching accepts one or two misread letters, and a keyword can match across a line break.</li>
+    <li><strong>Signed and up to date.</strong> Downloads are code-signed, and AutoSplitter updates itself from signed releases.</li>
+  </ul>
+
+  <h2>Made for The Division 2 speedruns</h2>
+  <p>Tom Clancy's The Division 2 has no built-in support for auto-splitting, so AutoSplitter reads the mission objectives instead. It comes with profiles for the <strong>Paradise Lost</strong> incursion and the <strong>Lincoln Memorial</strong> stronghold. Any other game that shows text you can match works the same way: make a profile with its objective texts, and AutoSplitter splits on them.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>Choose the screen area where the game shows its objective text.</li>
+    <li>Give each segment of your run one or more keywords, such as "enter the estate".</li>
+    <li>Press F9 and play. AutoSplitter captures that area five times a second and reads it with OCR once a second.</li>
+    <li>When a keyword shows, the timer starts or splits, and LiveSplit follows.</li>
+  </ol>
+
+  <h2>Download</h2>
+  <table>
+    <tr><th>Download</th><th>Use</th></tr>
+    <tr><td><a href="https://github.com/KimP0ssible-no/AutoSplitter/releases/latest">Setup (.exe)</a></td><td>Installs AutoSplitter with a Start menu entry and an uninstaller.</td></tr>
+    <tr><td><a href="https://github.com/KimP0ssible-no/AutoSplitter/releases/latest">Portable (.zip)</a></td><td>Unpack it into any folder and run AutoSplitter.exe. Profiles stay beside it.</td></tr>
+  </table>
+  <p>Requirements: Windows 10 or 11, 64-bit. No GPU and no other software are needed. The programs are signed with a Certum open source code signing certificate.</p>
+
+  <h2>Questions</h2>
+  <dl>
+    <dt>Does AutoSplitter work with LiveSplit?</dt>
+    <dd>Yes. Add the LiveSplit Server component to your layout and start the server. AutoSplitter sends start, split, skip and reset, and sets LiveSplit's game time to the times it measured. Without LiveSplit it uses its own timer.</dd>
+    <dt>Which games does AutoSplitter support?</dt>
+    <dd>Any game that shows text you can match, such as mission objectives. Profiles for The Division 2's Paradise Lost incursion and Lincoln Memorial stronghold are included.</dd>
+    <dt>Is AutoSplitter free?</dt>
+    <dd>Yes. It is free and open source, under the Apache License 2.0. The program as built is distributed under GPL-3.0.</dd>
+    <dt>Does AutoSplitter touch the game?</dt>
+    <dd>No. It only reads pixels from the screen, the same as a screen recorder. It does not read or change the game's memory or files.</dd>
+    <dt>I use AutoSplitter 1.x. How do I update?</dt>
+    <dd>Start it and accept the update. Your profiles and personal bests stay as they are.</dd>
+  </dl>
+
+  <footer>
+    <p>AutoSplitter is made by <a href="https://github.com/KimP0ssible-no">KimP0ssible</a>, with thanks to Summy_the_Dummy, Bazookas and Gast.
+       Found a bug or have an idea? <a href="https://github.com/KimP0ssible-no/AutoSplitter/issues">Open an issue on GitHub</a>.
+       If AutoSplitter helps your runs, you can <a href="https://www.buymeacoffee.com/KimP0ssible">buy me a coffee</a>.</p>
+  </footer>
 </main>
 </body>
 </html>
